@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="${titulo} + ' | Biblioteca Digital'">Biblioteca Digital</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+
+	<style>
+		body {
+			background-color: #F5F1E6;
+			font-family: 'Nunito', sans-serif;
+			color: #2B2B26;
+		}
+
+		h3 {
+			font-size: 2.2rem;
+			font-weight: 700;
+			color: #2F4A3A;
+		}
+
+		h3 .material-icons {
+			font-size: inherit;
+			vertical-align: middle;
+			margin-right: 10px;
+			color: #B8975A;
+		}
+
+		.card {
+			border-radius: 0;
+			background-color: #FFFDF8;
+			border: 1px solid #E4DCC8;
+			box-shadow: 0 1px 4px rgba(47, 74, 58, 0.10);
+		}
+
+		.btn, .btn-small, .btn-flat {
+			border-radius: 0;
+			text-transform: none;
+			font-weight: 700;
+		}
+
+		.btn-floating {
+			border-radius: 0;
+		}
+
+		.chip {
+			border-radius: 0;
+			font-weight: 600;
+		}
+
+		nav.navegacao {
+			background-color: #2F4A3A;
+		}
+
+		nav.navegacao a {
+			color: #F5F1E6;
+		}
+
+		nav.navegacao .brand-logo {
+			color: #E3C98F;
+		}
+
+		nav.navegacao ul a:hover {
+			background-color: rgba(227, 201, 143, 0.15);
+		}
+
+		.sidenav {
+			background-color: #F5F1E6;
+		}
+
+		.sidenav li > a {
+			color: #2F4A3A;
+		}
+
+		.botao-principal {
+			background-color: #3F6B4F !important;
+			color: #FFFFFF !important;
+		}
+
+		.botao-principal:hover {
+			background-color: #2F4A3A !important;
+		}
+
+		.botao-principal i {
+			color: #FFFFFF !important;
+		}
+
+		.botao-secundario {
+			background-color: #E6DFCC !important;
+			color: #2F4A3A !important;
+		}
+
+		.botao-secundario:hover {
+			background-color: #D9D0B8 !important;
+		}
+
+		.botao-devolver {
+			background-color: #6B8F71 !important;
+			color: #FFFFFF !important;
+		}
+
+		.botao-devolver:hover {
+			background-color: #3F6B4F !important;
+		}
+
+		.chip-verde {
+			background-color: #DCE8D5;
+			color: #2F4A3A;
+		}
+
+		.chip-escuro {
+			background-color: #E6DFCC;
+			color: #7A5C2E;
+		}
+
+		.texto-verde {
+			color: #3F6B4F;
+		}
+
+		.red-text {
+			color: #B5584B !important;
+		}
+
+		#botao-confirmar {
+			background-color: #B5584B;
+			color: #FFFFFF;
+		}
+
+		table thead th {
+			color: #5E6B5A;
+		}
+
+		table tbody tr {
+			border-bottom: 1px solid #E8E1CE;
+		}
+
+		table.highlight > tbody > tr:hover {
+			background-color: #EFE9D8;
+		}
+
+		.vazio {
+			text-align: center;
+			padding: 2rem 0;
+			color: #5E6B5A;
+			opacity: 0.8;
+		}
+
+		.vazio .material-icons {
+			font-size: 4rem;
+		}
+
+		label {
+			color: #6B6A55;
+		}
+
+		.input-field input:focus {
+			border-bottom: 1px solid #6B8F71 !important;
+			box-shadow: 0 1px 0 0 #6B8F71 !important;
+		}
+
+		.input-field input:focus + label {
+			color: #2F4A3A !important;
+		}
+
+		select.browser-default {
+			height: 3rem;
+			border-radius: 0;
+			border: 1px solid #BFB79F;
+			background-color: #FFFDF8;
+		}
+
+		.modal {
+			border-radius: 0;
+			background-color: #FFFDF8;
+		}
+	</style>
+</head>
+
+<body>
+
+	<header th:fragment="menu">
+		<nav class="navegacao">
+			<div class="nav-wrapper container">
+				<a href="/livros" class="brand-logo">
+					<i class="material-icons">auto_stories</i>Biblioteca
+				</a>
+
+				<a href="#" data-target="menu-celular" class="sidenav-trigger">
+					<i class="material-icons">menu</i>
+				</a>
+
+				<ul class="right hide-on-med-and-down">
+					<li><a href="/livros">Livros</a></li>
+					<li><a href="/leitores">Leitores</a></li>
+					<li><a href="/emprestimos">Empréstimos</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<ul class="sidenav" id="menu-celular">
+			<li><a href="/livros">Livros</a></li>
+			<li><a href="/leitores">Leitores</a></li>
+			<li><a href="/emprestimos">Empréstimos</a></li>
+		</ul>
+	</header>
+
+	<div th:fragment="rodape">
+
+		<div id="modal-remover" class="modal">
+			<div class="modal-content">
+				<h5>Remover registro</h5>
+				<p>Tem certeza de que deseja remover <b id="nome-removido"></b>?</p>
+			</div>
+			<div class="modal-footer">
+				<a href="#!" class="modal-close btn-flat">Cancelar</a>
+				<a href="#!" id="botao-confirmar" class="btn">Remover</a>
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', function() {
+
+				M.Sidenav.init(document.querySelectorAll('.sidenav'));
+				M.Tooltip.init(document.querySelectorAll('.tooltipped'));
+				M.updateTextFields();
+
+				var modalRemover = M.Modal.init(document.getElementById('modal-remover'));
+				var nomeRemovido = document.getElementById('nome-removido');
+				var botaoConfirmar = document.getElementById('botao-confirmar');
+				var botoesRemover = document.querySelectorAll('.btn-remover');
+
+				botoesRemover.forEach(function(botao) {
+					botao.addEventListener('click', function(evento) {
+						evento.preventDefault();
+						nomeRemovido.textContent = botao.getAttribute('data-nome');
+						botaoConfirmar.setAttribute('href', botao.getAttribute('href'));
+						modalRemover.open();
+					});
+				});
+
+			});
+		</script>
+
+	</div>
+
+</body>
+</html>

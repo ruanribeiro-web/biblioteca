@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Cadastro de Leitor')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">person_add</i>Cadastro de Leitor</h3>
+
+		<div class="card">
+			<div class="card-content">
+				<form action="/leitores" method="post" th:object="${leitor}">
+					<input type="hidden" th:field="*{id}">
+
+					<div class="row">
+						<div class="input-field col s12">
+							<input type="text" th:field="*{nome}" required>
+							<label>Nome Completo</label>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="input-field col s12 m6">
+							<input type="email" th:field="*{email}" required>
+							<label>E-mail</label>
+						</div>
+						<div class="input-field col s12 m6">
+							<input type="text" th:field="*{cpf}" placeholder="000.000.000-00" required>
+							<label>CPF</label>
+						</div>
+					</div>
+
+					<button class="btn waves-effect waves-light botao-principal" type="submit">
+						Salvar <i class="material-icons right">check</i>
+					</button>
+					<a href="/leitores" class="btn waves-effect waves-light botao-secundario">Cancelar</a>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>

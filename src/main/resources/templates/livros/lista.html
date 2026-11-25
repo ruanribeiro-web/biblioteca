@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Livros')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">auto_stories</i>Acervo de Livros</h3>
+
+		<div class="card">
+			<div class="card-content">
+				<form action="/livros" method="get">
+					<div class="row">
+						<div class="input-field col s12 m6">
+							<input type="text" id="busca" name="busca" th:value="${busca}" placeholder="Pesquisar por título ou autor...">
+							<label for="busca">Pesquisar no acervo</label>
+						</div>
+						<div class="input-field col s12 m6">
+							<button class="btn waves-effect waves-light botao-secundario" type="submit">
+								Buscar <i class="material-icons right">search</i>
+							</button>
+							<a href="/livros/form" class="btn waves-effect waves-light botao-principal right">
+								Adicionar Livro <i class="material-icons right">add</i>
+							</a>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-content">
+				<table class="highlight responsive-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Título</th>
+							<th>Autor</th>
+							<th>Editora</th>
+							<th>Ano</th>
+							<th>Gênero</th>
+							<th>Status</th>
+							<th>Ações</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="l : ${livros}">
+							<td th:text="${l.id}">1</td>
+							<td th:text="${l.titulo}">Dom Casmurro</td>
+							<td th:text="${l.autor}">Machado de Assis</td>
+							<td th:text="${l.editora}">Principis</td>
+							<td th:text="${l.anoPublicacao}">1899</td>
+							<td th:text="${l.genero}">Romance</td>
+							<td>
+								<span th:if="${l.disponivel}" class="chip chip-verde">Disponível</span>
+								<span th:unless="${l.disponivel}" class="chip chip-escuro">Emprestado</span>
+							</td>
+							<td>
+								<a th:href="@{/livros/{id}/selecionar(id=${l.id})}">
+									<i class="material-icons texto-verde">edit</i>
+								</a>
+								<a th:href="@{/livros/{id}/remover(id=${l.id})}" th:attr="data-nome=${l.titulo}" class="btn-remover">
+									<i class="material-icons red-text">delete</i>
+								</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="vazio" th:if="${#lists.isEmpty(livros)}">
+					<i class="material-icons">menu_book</i>
+					<p>Nenhum livro encontrado.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>

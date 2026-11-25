@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Empréstimos')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">swap_horiz</i>Controle de Empréstimos</h3>
+
+		<div class="card">
+			<div class="card-content">
+				<a href="/emprestimos/form" class="btn waves-effect waves-light botao-principal" style="margin-bottom: 20px;">
+					Registrar Empréstimo <i class="material-icons right">book</i>
+				</a>
+
+				<table class="highlight responsive-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Livro</th>
+							<th>Leitor</th>
+							<th>Data Empréstimo</th>
+							<th>Previsão Devolução</th>
+							<th>Status</th>
+							<th>Ação</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="emp : ${emprestimos}">
+							<td th:text="${emp.id}">1</td>
+							<td th:text="${emp.livro.titulo}">Dom Casmurro</td>
+							<td th:text="${emp.leitor.nome}">João Silva</td>
+							<td th:text="${#temporals.format(emp.dataEmprestimo, 'dd/MM/yyyy')}">24/11/2026</td>
+							<td th:text="${#temporals.format(emp.dataDevolucaoPrevista, 'dd/MM/yyyy')}">01/12/2026</td>
+							<td>
+								<span th:if="${emp.devolvido}" class="chip chip-verde">Devolvido</span>
+								<span th:unless="${emp.devolvido}" class="chip chip-escuro">Em aberto</span>
+							</td>
+							<td>
+								<a th:if="${!emp.devolvido}" th:href="@{/emprestimos/{id}/devolver(id=${emp.id})}" class="btn-small waves-effect waves-light botao-devolver">
+									Devolver <i class="material-icons right">undo</i>
+								</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="vazio" th:if="${#lists.isEmpty(emprestimos)}">
+					<i class="material-icons">swap_horiz</i>
+					<p>Nenhum empréstimo registrado.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>
