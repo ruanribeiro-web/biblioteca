@@ -22,6 +22,7 @@
 							<th>Nome</th>
 							<th>E-mail</th>
 							<th>CPF</th>
+							<th>Perfil</th>
 							<th>Ações</th>
 						</tr>
 					</thead>
@@ -31,6 +32,7 @@
 							<td th:text="${leitor.nome}">Nome Exemplo</td>
 							<td th:text="${leitor.email}">joao@email.com</td>
 							<td th:text="${leitor.cpf}">000.000.000-00</td>
+							<td th:text="${leitor.perfil != null and leitor.perfil.name() == 'ADMIN' ? 'Administrador' : 'Leitor'}">Leitor</td>
 							<td>
 								<a th:href="@{/leitores/{id}/selecionar(id=${leitor.id})}">
 									<i class="material-icons texto-verde">edit</i>
