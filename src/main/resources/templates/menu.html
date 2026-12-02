@@ -183,6 +183,8 @@
 <body>
 
 	<header th:fragment="menu">
+		<form id="form-sair" th:action="@{/logout}" method="post" style="display: none;"></form>
+
 		<nav class="navegacao">
 			<div class="nav-wrapper container">
 				<a href="/livros" class="brand-logo">
@@ -195,16 +197,19 @@
 
 				<ul class="right hide-on-med-and-down">
 					<li><a href="/livros">Livros</a></li>
-					<li><a href="/leitores">Leitores</a></li>
-					<li><a href="/emprestimos">Empréstimos</a></li>
+					<li th:if="${ehAdmin}"><a href="/leitores">Leitores</a></li>
+					<li th:if="${ehAdmin}"><a href="/emprestimos">Empréstimos</a></li>
+					<li><a href="#" onclick="document.getElementById('form-sair').submit(); return false;"
+						th:text="'Sair (' + ${nomeUsuario} + ')'">Sair</a></li>
 				</ul>
 			</div>
 		</nav>
 
 		<ul class="sidenav" id="menu-celular">
 			<li><a href="/livros">Livros</a></li>
-			<li><a href="/leitores">Leitores</a></li>
-			<li><a href="/emprestimos">Empréstimos</a></li>
+			<li th:if="${ehAdmin}"><a href="/leitores">Leitores</a></li>
+			<li th:if="${ehAdmin}"><a href="/emprestimos">Empréstimos</a></li>
+			<li><a href="#" onclick="document.getElementById('form-sair').submit(); return false;">Sair</a></li>
 		</ul>
 	</header>
 

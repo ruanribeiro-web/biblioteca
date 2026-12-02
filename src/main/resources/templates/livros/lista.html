@@ -21,8 +21,8 @@
 							<button class="btn waves-effect waves-light botao-secundario" type="submit">
 								Buscar <i class="material-icons right">search</i>
 							</button>
-							<a href="/livros/form" class="btn waves-effect waves-light botao-principal right">
-								Adicionar Livro <i class="material-icons right">add</i>
+							<a th:if="${ehAdmin}" href="/livros/form" class="btn waves-effect waves-light botao-principal right">
+								Novo Livro <i class="material-icons right">add</i>
 							</a>
 						</div>
 					</div>
@@ -42,7 +42,7 @@
 							<th>Ano</th>
 							<th>Gênero</th>
 							<th>Status</th>
-							<th>Ações</th>
+							<th th:if="${ehAdmin}">Ações</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -57,7 +57,7 @@
 								<span th:if="${l.disponivel}" class="chip chip-verde">Disponível</span>
 								<span th:unless="${l.disponivel}" class="chip chip-escuro">Emprestado</span>
 							</td>
-							<td>
+							<td th:if="${ehAdmin}">
 								<a th:href="@{/livros/{id}/selecionar(id=${l.id})}">
 									<i class="material-icons texto-verde">edit</i>
 								</a>

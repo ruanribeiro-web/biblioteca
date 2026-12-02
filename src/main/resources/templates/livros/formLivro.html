@@ -11,7 +11,7 @@
 
 		<div class="card">
 			<div class="card-content">
-				<form action="/livros" method="post" th:object="${livro}">
+				<form th:action="@{/livros}" method="post" th:object="${livro}">
 					<input type="hidden" th:field="*{id}">
 					<input type="hidden" th:field="*{disponivel}">
 
