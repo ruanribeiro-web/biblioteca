@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Leitores')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">people</i>Leitores Cadastrados</h3>
+
+		<a href="/leitores/form" class="btn waves-effect waves-light botao-principal" style="margin-bottom: 20px;">
+			Adicionar Leitor <i class="material-icons right">person_add</i>
+		</a>
+
+		<div class="card">
+			<div class="card-content">
+				<table class="highlight responsive-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Nome</th>
+							<th>E-mail</th>
+							<th>CPF</th>
+							<th>Perfil</th>
+							<th>Ações</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="leitor : ${leitores}">
+							<td th:text="${leitor.id}">1</td>
+							<td th:text="${leitor.nome}">Nome Exemplo</td>
+							<td th:text="${leitor.email}">joao@email.com</td>
+							<td th:text="${leitor.cpf}">000.000.000-00</td>
+							<td th:text="${leitor.perfil != null and leitor.perfil.name() == 'ADMIN' ? 'Administrador' : 'Leitor'}">Leitor</td>
+							<td>
+								<a th:href="@{/leitores/{id}/selecionar(id=${leitor.id})}">
+									<i class="material-icons texto-verde">edit</i>
+								</a>
+								<a th:href="@{/leitores/{id}/remover(id=${leitor.id})}" th:attr="data-nome=${leitor.nome}" class="btn-remover">
+									<i class="material-icons red-text">delete</i>
+								</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="vazio" th:if="${#lists.isEmpty(leitores)}">
+					<i class="material-icons">people</i>
+					<p>Nenhum leitor cadastrado.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>

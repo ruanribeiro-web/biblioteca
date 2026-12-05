@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Cadastro de Livro')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">library_add</i>Cadastro de Livro</h3>
+
+		<div class="card">
+			<div class="card-content">
+				<form th:action="@{/livros}" method="post" th:object="${livro}">
+					<input type="hidden" th:field="*{id}">
+					<input type="hidden" th:field="*{disponivel}">
+
+					<div class="row">
+						<div class="input-field col s12 m6">
+							<input type="text" th:field="*{titulo}" required>
+							<label>Título</label>
+						</div>
+						<div class="input-field col s12 m6">
+							<input type="text" th:field="*{autor}" required>
+							<label>Autor</label>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="input-field col s12 m4">
+							<input type="text" th:field="*{editora}" required>
+							<label>Editora</label>
+						</div>
+						<div class="input-field col s12 m4">
+							<input type="number" th:field="*{anoPublicacao}" required>
+							<label>Ano de Publicação</label>
+						</div>
+						<div class="input-field col s12 m4">
+							<input type="text" th:field="*{genero}" required>
+							<label>Gênero</label>
+						</div>
+					</div>
+
+					<button class="btn waves-effect waves-light botao-principal" type="submit">
+						Salvar <i class="material-icons right">check</i>
+					</button>
+					<a href="/livros" class="btn waves-effect waves-light botao-secundario">Cancelar</a>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>

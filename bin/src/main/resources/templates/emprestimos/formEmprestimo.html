@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{menu :: head('Novo Empréstimo')}"></head>
+
+<body>
+	<div th:replace="~{menu :: menu}"></div>
+
+	<div class="container">
+		<h3><i class="material-icons">bookmark_add</i>Registrar Empréstimo</h3>
+
+		<div class="card">
+			<div class="card-content">
+				<form th:action="@{/emprestimos}" method="post" th:object="${emprestimo}">
+
+					<div class="row">
+						<div class="col s12 m6">
+							<label>Selecione o Livro (Apenas Disponíveis)</label>
+							<select class="browser-default" th:field="*{livro.id}" required>
+								<option value="" disabled selected>Escolha um livro</option>
+								<option th:each="l : ${livrosDisponiveis}" th:value="${l.id}" th:text="${l.titulo + ' - ' + l.autor}"></option>
+							</select>
+						</div>
+						<div class="col s12 m6">
+							<label>Selecione o Leitor</label>
+							<select class="browser-default" th:field="*{leitor.id}" required>
+								<option value="" disabled selected>Escolha um leitor</option>
+								<option th:each="leitor : ${leitores}" th:value="${leitor.id}" th:text="${leitor.nome}"></option>
+							</select>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col s12 m6">
+							<label>Data do Empréstimo</label>
+							<input type="date" th:field="*{dataEmprestimo}" required>
+						</div>
+						<div class="col s12 m6">
+							<label>Data Prevista de Devolução</label>
+							<input type="date" th:field="*{dataDevolucaoPrevista}" required>
+						</div>
+					</div>
+
+					<button class="btn waves-effect waves-light botao-principal" type="submit">
+						Confirmar Empréstimo <i class="material-icons right">check</i>
+					</button>
+					<a href="/emprestimos" class="btn waves-effect waves-light botao-secundario">Cancelar</a>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div th:replace="~{menu :: rodape}"></div>
+</body>
+</html>
