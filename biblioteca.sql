@@ -1,8 +1,6 @@
-CREATE DATABASE  IF NOT EXISTS `biblioteca` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `biblioteca`;
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: 127.0.0.1    Database: biblioteca
+-- Host: localhost    Database: biblioteca
 -- ------------------------------------------------------
 -- Server version	8.0.46
 
@@ -93,7 +91,7 @@ CREATE TABLE `livro` (
   `genero` varchar(255) DEFAULT NULL,
   `titulo` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -102,7 +100,7 @@ CREATE TABLE `livro` (
 
 LOCK TABLES `livro` WRITE;
 /*!40000 ALTER TABLE `livro` DISABLE KEYS */;
-INSERT INTO `livro` VALUES (1,2020,'Ana Luiza',_binary '','Alamo','Romance','Beco do rosario'),(2,1998,'Machado de Assis',_binary '','IFRN','Tragédia','Dom Casmurro'),(4,1997,'J. K. Rowling',_binary '','ROCCO','Literatura Infantil','Harry Potter e a Pedra Filosofal '),(5,11794,'	Miguel de Cervantes Saavedra',_binary '','Livraria José Olympio Editora','Aventura','Dom Quixote');
+INSERT INTO `livro` VALUES (1,2020,'Ana Luiza',_binary '','Alamo','Romance','Beco do rosario'),(2,1998,'Machado de Assis',_binary '','IFRN','Tragédia','Dom Casmurro'),(4,1997,'J. K. Rowling',_binary '','ROCCO','Literatura Infantil','Harry Potter e a Pedra Filosofal '),(5,11794,'	Miguel de Cervantes Saavedra',_binary '','Livraria José Olympio Editora','Aventura','Dom Quixote'),(6,1998,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e a Câmara Secreta'),(7,1999,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e o Prisioneiro de Azkaban'),(8,2000,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e o Cálice de Fogo'),(9,2003,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e a Ordem da Fênix'),(10,2005,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e o Enigma do Príncipe'),(11,2007,'J.K. Rowling',_binary '','Rocco','Fantasia','Harry Potter e as Relíquias da Morte'),(12,1943,'Antoine de Saint-Exupéry',_binary '','Agir','Literatura Infantil','O Pequeno Príncipe'),(13,1976,'Lygia Bojunga',_binary '','Casa Lygia Bojunga','Literatura Infantil','A Bolsa Amarela'),(14,1931,'Monteiro Lobato',_binary '','Globinho','Literatura Infantil','Reinações de Narizinho'),(15,1980,'Ziraldo',_binary '','Melhoramentos','Literatura Infantil','O Menino Maluquinho'),(16,1988,'Roald Dahl',_binary '','Martins Fontes','Literatura Infantil','Matilda'),(17,2005,'Rick Riordan',_binary '','Intrínseca','Aventura','Percy Jackson e o Ladrão de Raios'),(18,1890,'Aluísio Azevedo',_binary '','Ática','Clássico','O Cortiço'),(19,1937,'Jorge Amado',_binary '','Companhia das Letras','Romance','Capitães da Areia'),(20,1938,'Graciliano Ramos',_binary '','Record','Clássico','Vidas Secas'),(21,1881,'Machado de Assis',_binary '','Penguin','Clássico','Memórias Póstumas de Brás Cubas'),(22,1865,'José de Alencar',_binary '','Ática','Romance','Iracema'),(23,1977,'Clarice Lispector',_binary '','Rocco','Romance','A Hora da Estrela'),(24,1955,'Ariano Suassuna',_binary '','Nova Fronteira','Teatro','O Auto da Compadecida'),(25,1813,'Jane Austen',_binary '','Martin Claret','Romance','Orgulho e Preconceito'),(26,1949,'George Orwell',_binary '','Companhia das Letras','Ficção Científica','1984'),(27,1945,'George Orwell',_binary '','Companhia das Letras','Clássico','A Revolução dos Bichos'),(28,1937,'J.R.R. Tolkien',_binary '','HarperCollins','Fantasia','O Hobbit'),(29,1950,'C.S. Lewis',_binary '','WMF Martins Fontes','Fantasia','As Crônicas de Nárnia: O Leão, a Feiticeira e o Guarda-Roupa'),(30,2005,'Markus Zusak',_binary '','Intrínseca','Drama','A Menina que Roubava Livros');
 /*!40000 ALTER TABLE `livro` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -115,4 +113,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 21:22:56
+-- Dump completed on 2026-12-05 14:28:06
