@@ -4,32 +4,57 @@
 <head th:replace="~{menu :: head('Entrar')}"></head>
 
 <body>
-	<div class="container">
+	<div class="container" style="margin-top: 32px; margin-bottom: 32px;">
 		<div class="row">
 			<div class="col s12 m8 offset-m2 l6 offset-l3">
 
-				<h3 class="center-align"><i class="material-icons">local_library</i>Biblioteca</h3>
+				<div class="center-align" style="margin-bottom: 16px;">
+					<h3 style="margin-bottom: 6px;">
+						<i class="material-icons">local_library</i>Biblioteca
+					</h3>
+					<a th:href="@{/}" class="grey-text text-darken-1"
+						style="font-size: 0.92rem;"> <i class="material-icons tiny"
+						style="vertical-align: middle;">arrow_back</i> Voltar para a
+						vitrine
+					</a>
+				</div>
 
-				<div class="card">
+				<div class="card z-depth-1">
 					<div class="card-content">
-						<span class="card-title">Entrar</span>
+						<span class="card-title"
+							style="font-weight: 600; margin-bottom: 14px;">Entrar</span>
 
-						<p class="red-text" th:if="${param.error}">E-mail ou senha inválidos.</p>
-						<p class="texto-verde" th:if="${param.logout}">Você saiu do sistema.</p>
+						<div class="card-panel red lighten-5 red-text text-darken-4"
+							style="padding: 10px 14px; margin-bottom: 16px;"
+							th:if="${param.error}">E-mail ou senha inválidos. Tente
+							novamente.</div>
+
+						<div class="card-panel green lighten-5 texto-verde"
+							style="padding: 10px 14px; margin-bottom: 16px;"
+							th:if="${param.logout}">Você saiu do sistema.</div>
 
 						<form th:action="@{/login}" method="post">
 							<div class="input-field">
-								<input type="email" id="username" name="username" required autofocus>
-								<label for="username">E-mail</label>
+								<input type="email" id="username" name="username" required
+									autofocus> <label for="username">E-mail</label>
 							</div>
-							<div class="input-field">
-								<input type="password" id="password" name="password" required>
-								<label for="password">Senha</label>
+							<div class="input-field"
+								style="display: flex; align-items: center;">
+								<input type="password" id="password" name="password" required
+									style="flex: 1; min-width: 0; margin-bottom: 0; padding-right: 38px;">
+								<label for="password">Senha</label> <a href="javascript:void(0)"
+									onclick="alternarSenha()" title="Mostrar ou ocultar senha"
+									style="margin-left: -28px; z-index: 2; color: #556358; display: inline-flex; align-items: center;">
+									<i id="icone-senha" class="material-icons">visibility</i>
+								</a>
 							</div>
 
-							<button class="btn waves-effect waves-light botao-principal" type="submit">
-								Entrar <i class="material-icons right">login</i>
-							</button>
+							<div style="margin-top: 20px;">
+								<button class="btn waves-effect waves-light botao-principal"
+									type="submit" style="width: 100%;">
+									Entrar <i class="material-icons right">login</i>
+								</button>
+							</div>
 						</form>
 					</div>
 				</div>
@@ -39,5 +64,16 @@
 	</div>
 
 	<div th:replace="~{menu :: rodape}"></div>
+
+	<script>
+		function alternarSenha() {
+			const input = document.getElementById("password");
+			const icone = document.getElementById("icone-senha");
+			const estaVisivel = input.type === "text";
+
+			input.type = estaVisivel ? "password" : "text";
+			icone.textContent = estaVisivel ? "visibility" : "visibility_off";
+		}
+	</script>
 </body>
 </html>

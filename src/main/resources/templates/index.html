@@ -5,6 +5,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Biblioteca Digital — Acervo em Destaque</title>
 	<style>
+		html {
+			scroll-behavior: smooth;
+		}
 		* {
 			box-sizing: border-box;
 			margin: 0;
@@ -30,8 +33,25 @@
 			gap: 10px;
 			font-size: 1.35rem;
 			font-weight: 600;
-			color: #e6dcc0; 
+			color: #e6dcc0;
 			text-decoration: none;
+		}
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 22px;
+		}
+		.nav-links a:not(.btn-login) {
+			color: #f5f3eb;
+			text-decoration: none;
+			font-size: 0.95rem;
+			font-weight: 500;
+			opacity: 0.9;
+			transition: opacity 0.2s ease, color 0.2s ease;
+		}
+		.nav-links a:not(.btn-login):hover {
+			opacity: 1;
+			color: #e6dcc0;
 		}
 		.btn-login {
 			background-color: #e6dcc0;
@@ -82,6 +102,11 @@
 			flex-direction: column;
 			justify-content: space-between;
 			gap: 14px;
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+		}
+		.card:hover {
+			transform: scale(1.03);
+			box-shadow: 0 8px 20px rgba(38, 50, 40, 0.1);
 		}
 		.card-top {
 			display: flex;
@@ -145,15 +170,58 @@
 			display: block;
 			mix-blend-mode: multiply;
 		}
+		.site-footer {
+			margin-top: 56px;
+			border-top: 1px solid #e2ddd0;
+			background-color: #ece8dc;
+			color: #4a584d;
+			padding: 24px 40px;
+		}
+		.footer-content {
+			max-width: 1140px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 16px;
+		}
+		.footer-content strong {
+			color: #2f4f36;
+			font-size: 1rem;
+		}
+		.footer-content p {
+			font-size: 0.88rem;
+			margin-top: 3px;
+		}
+		.footer-meta {
+			display: flex;
+			align-items: center;
+			gap: 18px;
+			font-size: 0.88rem;
+		}
+		.footer-meta a {
+			color: #2f4f36;
+			text-decoration: none;
+			font-weight: 600;
+		}
+		.footer-meta a:hover {
+			text-decoration: underline;
+		}
 	</style>
 </head>
-<body>
+<body id="topo">
 	<header>
 		<a class="brand" th:href="@{/}">
 			<span>📖</span>
 			<span>Biblioteca</span>
 		</a>
-		<a class="btn-login" th:href="@{/login}">Fazer login</a>
+
+		<nav class="nav-links" aria-label="Navegação principal">
+			<a href="#vitrine">Vitrine</a>
+			<a href="#acervo">Acervo</a>
+			<a class="btn-login" th:href="@{/login}">Fazer login</a>
+		</nav>
 	</header>
 
 	<main class="container">
@@ -162,15 +230,15 @@
 			<p>Conheça alguns títulos do nosso catálogo. Faça login para gerenciar empréstimos e acessar o sistema completo.</p>
 		</section>
 
-		<section class="vitrine-livros">
+		<section id="vitrine" class="vitrine-livros">
 			<img th:src="@{/img/IMG_7047.png}" alt="Vitrine com 6 livros" class="vitrine-imagem" />
 		</section>
 
-		<div class="empty-state" th:if="${#lists.isEmpty(livrosDestaque)}">
+		<div id="acervo" class="empty-state" th:if="${#lists.isEmpty(livrosDestaque)}">
 			Nenhum livro cadastrado no momento.
 		</div>
 
-		<section class="grid" th:if="${!#lists.isEmpty(livrosDestaque)}">
+		<section id="acervo" class="grid" th:if="${!#lists.isEmpty(livrosDestaque)}">
 			<article class="card" th:each="livro : ${livrosDestaque}">
 				<div>
 					<div class="card-top">
@@ -186,7 +254,21 @@
 					<span th:if="${livro.editora != null}" th:text="${livro.editora}">Editora</span>
 				</div>
 			</article>
-		</section>
+		</section> 
 	</main>
+
+	<footer class="site-footer">
+		<div class="footer-content">
+			<div>
+				<strong>Biblioteca Digital</strong>
+				<p>Catálogo em destaque e gestão de empréstimos do acervo.</p>
+			</div>
+			<div class="footer-meta">
+				<span>© 2026 Biblioteca</span>
+				<a href="#topo">Voltar ao topo</a>
+				<a th:href="@{/login}">Área do leitor</a>
+			</div>
+		</div>
+	</footer>
 </body>
 </html>
